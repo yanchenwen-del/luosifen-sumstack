@@ -39,6 +39,18 @@ const createBlock = (row: number, col: number): Block => ({
   isSelected: false,
 });
 
+const NUMBER_COLORS: Record<number, string> = {
+  1: 'bg-slate-800 text-slate-100',
+  2: 'bg-blue-600 text-white',
+  3: 'bg-indigo-600 text-white',
+  4: 'bg-violet-600 text-white',
+  5: 'bg-purple-600 text-white',
+  6: 'bg-fuchsia-600 text-white',
+  7: 'bg-pink-600 text-white',
+  8: 'bg-rose-600 text-white',
+  9: 'bg-orange-600 text-white',
+};
+
 export default function App() {
   const [gameState, setGameState] = useState<'menu' | 'playing' | 'gameOver'>('menu');
   const [mode, setMode] = useState<GameMode>('classic');
@@ -168,15 +180,25 @@ export default function App() {
     .reduce((sum, b) => sum + b.value, 0);
 
   return (
-    <div className="game-container max-w-md mx-auto bg-zinc-950 shadow-2xl relative">
+    <div className="game-container max-w-md mx-auto bg-zinc-950 shadow-2xl relative overflow-hidden">
+      {/* Ocean Background Image */}
+      <div className="absolute inset-0 z-0 opacity-40">
+        <img 
+          src="https://picsum.photos/seed/ocean-waves/1080/1920" 
+          alt="Ocean Landscape" 
+          className="w-full h-full object-cover"
+          referrerPolicy="no-referrer"
+        />
+      </div>
+
       {/* Header */}
-      <header className="p-4 border-b border-zinc-800 flex flex-col gap-2">
+      <header className="p-4 border-b border-zinc-800/50 flex flex-col gap-2 relative z-10 backdrop-blur-md bg-zinc-950/60">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-emerald-500/10 rounded-lg">
-              <Zap className="w-5 h-5 text-emerald-400" />
+            <div className="p-2 bg-orange-500/20 rounded-lg">
+              <Zap className="w-5 h-5 text-orange-400" />
             </div>
-            <h1 className="font-display text-xl font-bold tracking-tight">数字堆叠</h1>
+            <h1 className="font-display text-xl font-bold tracking-tight">螺蛳粉数字堆叠</h1>
           </div>
           <div className="flex items-center gap-4">
             <div className="text-right">
@@ -199,7 +221,7 @@ export default function App() {
             <div className="flex flex-col">
               <span className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold mb-1">目标数字</span>
               <div className="flex items-center gap-3">
-                <span className="text-4xl font-display font-bold text-emerald-400">{target}</span>
+                <span className="text-4xl font-display font-bold text-orange-400">{target}</span>
                 <div className="h-8 w-[1px] bg-zinc-800" />
                 <div className="flex flex-col">
                   <span className="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">当前总和</span>
@@ -233,20 +255,20 @@ export default function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="absolute inset-0 z-20 flex flex-col items-center justify-center p-8 bg-zinc-950/90 backdrop-blur-sm"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center p-8 bg-zinc-950/80 backdrop-blur-md"
             >
               <div className="mb-8 text-center">
-                <div className="w-20 h-20 bg-emerald-500/20 rounded-3xl flex items-center justify-center mx-auto mb-4 border border-emerald-500/30">
-                  <Zap className="w-10 h-10 text-emerald-400" />
+                <div className="w-20 h-20 bg-orange-500/20 rounded-3xl flex items-center justify-center mx-auto mb-4 border border-orange-500/30">
+                  <Zap className="w-10 h-10 text-orange-400" />
                 </div>
-                <h2 className="text-3xl font-display font-bold mb-2">数字堆叠</h2>
+                <h2 className="text-3xl font-display font-bold mb-2">螺蛳粉数字堆叠</h2>
                 <p className="text-zinc-400 text-sm max-w-[240px]">选择数字使它们的总和等于目标值。不要让方块堆积到顶部！</p>
               </div>
 
               <div className="w-full space-y-3">
                 <button 
                   onClick={() => initGame('classic')}
-                  className="w-full py-4 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-95"
+                  className="w-full py-4 bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-orange-500/20"
                 >
                   <Play className="w-5 h-5 fill-current" />
                   经典模式
@@ -267,15 +289,15 @@ export default function App() {
                 </h3>
                 <ul className="text-xs text-zinc-400 space-y-2">
                   <li className="flex gap-2">
-                    <span className="text-emerald-400 font-bold">01</span>
+                    <span className="text-orange-400 font-bold">01</span>
                     点击数字，凑齐屏幕上方显示的目标总和。
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-emerald-400 font-bold">02</span>
+                    <span className="text-orange-400 font-bold">02</span>
                     数字不需要相邻，可以跨行跨列选择。
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-emerald-400 font-bold">03</span>
+                    <span className="text-orange-400 font-bold">03</span>
                     成功消除后，经典模式会新增一行，计时模式会重置时间。
                   </li>
                 </ul>
@@ -342,8 +364,8 @@ export default function App() {
                 className={`
                   relative flex items-center justify-center rounded-xl font-display text-xl font-bold transition-all
                   ${selectedIds.includes(block.id) 
-                    ? 'bg-emerald-500 text-zinc-950 shadow-[0_0_15px_rgba(16,185,129,0.4)] scale-95 z-10' 
-                    : 'bg-zinc-800 text-zinc-100 hover:bg-zinc-700'}
+                    ? 'bg-white text-zinc-950 shadow-[0_0_20px_rgba(255,255,255,0.6)] scale-95 z-10 ring-4 ring-orange-500/50' 
+                    : `${NUMBER_COLORS[block.value] || 'bg-zinc-800 text-zinc-100'} hover:brightness-110`}
                   ${block.row < 2 ? 'border-t-2 border-red-500/50' : ''}
                 `}
               >
@@ -382,7 +404,7 @@ export default function App() {
             initial={{ width: '100%' }}
             animate={{ width: `${(timeLeft / TIME_LIMIT) * 100}%` }}
             transition={{ duration: 1, ease: "linear" }}
-            className={`h-full ${timeLeft < 4 ? 'bg-red-500' : 'bg-emerald-500'}`}
+            className={`h-full ${timeLeft < 4 ? 'bg-red-500' : 'bg-orange-500'}`}
           />
         </div>
       )}
